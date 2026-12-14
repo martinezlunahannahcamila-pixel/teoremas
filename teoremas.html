@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teoremas - Álgebra Lineal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #fbf8fc;
+      background-image:
+        linear-gradient(to right, rgba(160, 145, 180, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 145, 180, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #241f2b;
+      line-height: 1.55;
+      padding: 24px 16px 60px;
+    }
+
+    .contenedor {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .encabezado {
+      background: #ffffff;
+      border: 1px solid #e5d9ec;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(100, 70, 120, 0.05);
+    }
+
+    .encabezado h1 {
+      color: #8f2438;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .encabezado p {
+      color: #655c73;
+      font-size: 0.95rem;
+    }
+
+    .barra-busqueda {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border: 1px solid #e5d9ec;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(100, 70, 120, 0.06);
+    }
+
+    .fila-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #buscador {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      border: 1.5px solid #dccbe6;
+      border-radius: 10px;
+      outline: none;
+      color: #241f2b;
+    }
+
+    #buscador:focus {
+      border-color: #6f4c7e;
+    }
+
+    #btnLimpiar {
+      padding: 10px 14px;
+      border: 1px solid #dccbe6;
+      border-radius: 10px;
+      background: #f4ecf9;
+      color: #5d3e6b;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #btnLimpiar:hover {
+      background: #e9dcf2;
+    }
+
+    .barra-abajo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-filtro {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #dccbe6;
+      background: #fff;
+      color: #5f566d;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-filtro.activo {
+      background: #8f2438;
+      color: #fff;
+      border-color: #8f2438;
+    }
+
+    #contador {
+      font-size: 0.86rem;
+      color: #655c73;
+      font-weight: 600;
+    }
+
+    .unidad {
+      margin-bottom: 26px;
+    }
+
+    .titulo-unidad {
+      font-size: 1.2rem;
+      color: #5d3e6b;
+      background: #ffffff;
+      border-left: 4px solid #6f4c7e;
+      border-top: 1px solid #e5d9ec;
+      border-right: 1px solid #e5d9ec;
+      border-bottom: 1px solid #e5d9ec;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta {
+      background: #ffffff;
+      border: 1px solid #e5d9ec;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(36, 31, 43, 0.03);
+    }
+
+    .tarjeta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .teorema-nombre {
+      color: #8f2438;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .etiqueta {
+      font-size: 0.76rem;
+      background: #e9f4ef;
+      color: #467363;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    .btn-copiar {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      border: 1px solid #dccbe6;
+      background: #fff;
+      color: #5f566d;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copiar:hover {
+      border-color: #6f4c7e;
+      color: #6f4c7e;
+    }
+
+    .cuerpo-teorema ul,
+    .cuerpo-teorema ol {
+      margin-top: 6px;
+      padding-left: 20px;
+    }
+
+    .cuerpo-teorema li {
+      margin-bottom: 4px;
+    }
+
+    .formula {
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #faf6fc;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .nota {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #6d647a;
+      font-style: italic;
+    }
+
+    .sin-resultados {
+      background: #fff;
+      border: 1px dashed #d5c3e0;
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: #655c73;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="encabezado">
+      <h1>Formulario de Teoremas de Álgebra Lineal</h1>
+      <p>Unidad 1 (1.1 – 1.23), Unidad 2 (2.1 – 2.27), Unidad 3 (3.1 – 3.51) y Unidad 4 (4.1 – 4.7) ordenados para consulta rápida.</p>
+    </header>
+
+    <div class="barra-busqueda">
+      <div class="fila-input">
+        <input
+          type="search"
+          id="buscador"
+          placeholder="Busca por número (1.5, 2.4, 2.24, 3.29...) o palabra (inversa, subespacio, rango, gram-schmidt, eigenvalor...)"
+          autocomplete="off"
+        />
+        <button type="button" id="btnLimpiar">Limpiar</button>
+      </div>
+
+      <div class="barra-abajo">
+        <div class="filtros">
+          <button type="button" class="btn-filtro activo" data-unidad="todas">Todos (108)</button>
+          <button type="button" class="btn-filtro" data-unidad="1">Unidad 1</button>
+          <button type="button" class="btn-filtro" data-unidad="2">Unidad 2</button>
+          <button type="button" class="btn-filtro" data-unidad="3">Unidad 3</button>
+          <button type="button" class="btn-filtro" data-unidad="4">Unidad 4</button>
+        </div>
+        <span id="contador">Mostrando 108 de 108 teoremas</span>
+      </div>
+    </div>
+
+    <main id="listaTeoremas"></main>
+  </div>
+
+  <script>
+    // Lista completa de teoremas (Unidad 1: 1.1 - 1.23 | Unidad 2: 2.1 - 2.27 | Unidad 3: 3.1 - 3.51 | Unidad 4: 4.1 - 4.7)
+    const teoremas = [
+      // UNIDAD 1: 1.1 - 1.23
+      {
+        num: "1.1",
+        unidad: 1,
+        titulo: "Teorema 1.1",
+        tema: "Sistemas homogéneos",
+        textoPlano: "Teorema 1.1: Un sistema lineal homogéneo con más incógnitas que ecuaciones tiene infinidad de soluciones.",
+        html: "<p>Un sistema lineal homogéneo con más incógnitas que ecuaciones tiene infinidad de soluciones.</p>"
+      },
+      {
+        num: "1.2",
+        unidad: 1,
+        titulo: "Teorema 1.2",
+        tema: "Aritmética matricial",
+        textoPlano: "Teorema 1.2: Suponiendo tamaños compatibles: A + B = B + A; A + (B + C) = (A + B) + C; A(BC) = (AB)C; A(B + C) = AB + AC y (B + C)A = BA + CA; A(B - C) = AB - AC y (B - C)A = BA - CA; a(B + C) = aB + aC y a(B - C) = aB - aC; (a + b)C = aC + bC y (a - b)C = aC - bC; a(bC) = (ab)C; a(BC) = (aB)C = B(aC).",
+        html: `
+          <p><strong>Propiedades de la aritmética matricial.</strong> Suponiendo que los tamaños permiten las operaciones:</p>
+          <ul>
+            <li>$A + B = B + A$</li>
+            <li>$A + (B + C) = (A + B) + C$</li>
+            <li>$A(BC) = (AB)C$</li>
+            <li>$A(B + C) = AB + AC$ y $(B + C)A = BA + CA$</li>
+            <li>$A(B - C) = AB - AC$ y $(B - C)A = BA - CA$</li>
+            <li>$a(B + C) = aB + aC$ y $a(B - C) = aB - aC$</li>
+            <li>$(a + b)C = aC + bC$ y $(a - b)C = aC - bC$</li>
+            <li>$a(bC) = (ab)C$</li>
+            <li>$a(BC) = (aB)C = B(aC)$</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.3",
+        unidad: 1,
+        titulo: "Teorema 1.3",
+        tema: "Matrices cero",
+        textoPlano: "Teorema 1.3: Suponiendo tamaños compatibles: A + 0 = 0 + A = A; A - A = 0 y 0 - A = -A; A0 = 0 y 0A = 0.",
+        html: `
+          <p><strong>Propiedades de las matrices cero.</strong> Suponiendo tamaños compatibles:</p>
+          <ul>
+            <li>$A + 0 = 0 + A = A$</li>
+            <li>$A - A = 0$ y $0 - A = -A$</li>
+            <li>$A0 = 0$ y $0A = 0$</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.4",
+        unidad: 1,
+        titulo: "Teorema 1.4",
+        tema: "Unicidad de la inversa",
+        textoPlano: "Teorema 1.4: Si B y C son inversas de la matriz A, entonces B = C.",
+        html: "<p>Si $B$ y $C$ son inversas de la matriz $A$, entonces $B = C$ (la inversa es única).</p>"
+      },
+      {
+        num: "1.5",
+        unidad: 1,
+        titulo: "Teorema 1.5",
+        tema: "Inversa 2x2",
+        textoPlano: "Teorema 1.5: La matriz A de 2x2 es invertible si y solo si ad - bc != 0, y su inversa es (1/(ad-bc)) [[d, -b], [-c, a]].",
+        html: `
+          <p>La matriz $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ es invertible si y solo si $ad - bc \\neq 0$, en cuyo caso:</p>
+          <div class="formula">$$A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$</div>
+        `
+      },
+      {
+        num: "1.6",
+        unidad: 1,
+        titulo: "Teorema 1.6",
+        tema: "Inversa de un producto",
+        textoPlano: "Teorema 1.6: Si A y B son invertibles del mismo tamaño, entonces AB es invertible y (AB)^(-1) = B^(-1)A^(-1).",
+        html: "<p>Si $A$ y $B$ son matrices invertibles del mismo tamaño, entonces $AB$ es invertible y $(AB)^{-1} = B^{-1}A^{-1}$.</p>"
+      },
+      {
+        num: "1.7",
+        unidad: 1,
+        titulo: "Teorema 1.7",
+        tema: "Exponentes",
+        textoPlano: "Teorema 1.7: Si A es cuadrada y r, s son enteros, entonces A^r A^s = A^(r+s) y (A^r)^s = A^(rs).",
+        html: `
+          <p><strong>Leyes de los exponentes.</strong> Si $A$ es cuadrada y $r, s$ son enteros:</p>
+          <ul>
+            <li>$A^r A^s = A^{r+s}$</li>
+            <li>$(A^r)^s = A^{rs}$</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.8",
+        unidad: 1,
+        titulo: "Teorema 1.8",
+        tema: "Propiedades de la inversa",
+        textoPlano: "Teorema 1.8: Si A es invertible y k != 0: (A^(-1))^(-1) = A; (A^n)^(-1) = (A^(-1))^n para n = 0, 1, 2...; (kA)^(-1) = (1/k)A^(-1).",
+        html: `
+          <p>Si $A$ es invertible y $k \\neq 0$:</p>
+          <ul>
+            <li>$A^{-1}$ es invertible y $(A^{-1})^{-1} = A$.</li>
+            <li>$A^n$ es invertible y $(A^n)^{-1} = (A^{-1})^n$ para $n = 0, 1, 2, \\dots$</li>
+            <li>$kA$ es invertible y $(kA)^{-1} = \\frac{1}{k}A^{-1}$.</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.9",
+        unidad: 1,
+        titulo: "Teorema 1.9",
+        tema: "Transpuesta",
+        textoPlano: "Teorema 1.9: (A^T)^T = A; (A + B)^T = A^T + B^T y (A - B)^T = A^T - B^T; (kA)^T = kA^T; (AB)^T = B^T A^T.",
+        html: `
+          <p><strong>Propiedades de la transpuesta.</strong> Suponiendo tamaños compatibles:</p>
+          <ul>
+            <li>$(A^T)^T = A$</li>
+            <li>$(A + B)^T = A^T + B^T$ y $(A - B)^T = A^T - B^T$</li>
+            <li>$(kA)^T = kA^T$</li>
+            <li>$(AB)^T = B^T A^T$</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.10",
+        unidad: 1,
+        titulo: "Teorema 1.10",
+        tema: "Inversa de la transpuesta",
+        textoPlano: "Teorema 1.10: Si A es invertible, entonces A^T también es invertible y (A^T)^(-1) = (A^(-1))^T.",
+        html: "<p>Si $A$ es invertible, entonces $A^T$ también es invertible y $(A^T)^{-1} = (A^{-1})^T$.</p>"
+      },
+      {
+        num: "1.11",
+        unidad: 1,
+        titulo: "Teorema 1.11",
+        tema: "Matrices elementales",
+        textoPlano: "Teorema 1.11: Si E es matriz elemental de operación por renglón sobre I_m y A es de m x n, EA aplica esa misma operación sobre A.",
+        html: "<p>Si la matriz elemental $E$ resulta de efectuar cierta operación elemental por renglón sobre $I_m$ y $A$ es de $m \\times n$, entonces $EA$ aplica esa misma operación sobre $A$.</p>"
+      },
+      {
+        num: "1.12",
+        unidad: 1,
+        titulo: "Teorema 1.12",
+        tema: "Inversa elemental",
+        textoPlano: "Teorema 1.12: Toda matriz elemental es invertible y su inversa también es una matriz elemental.",
+        html: "<p>Toda matriz elemental es invertible y su inversa es también una matriz elemental.</p>"
+      },
+      {
+        num: "1.13",
+        unidad: 1,
+        titulo: "Teorema 1.13",
+        tema: "Equivalencias",
+        textoPlano: "Teorema 1.13: Para A de n x n son equivalentes: 1. A es invertible. 2. Ax = 0 solo tiene solución trivial. 3. Forma escalonada reducida es I_n. 4. Producto de matrices elementales.",
+        html: `
+          <p><strong>Proposiciones equivalentes.</strong> Para una matriz $A$ de $n \\times n$, son equivalentes:</p>
+          <ol>
+            <li>$A$ es invertible.</li>
+            <li>$Ax = 0$ tiene únicamente la solución trivial.</li>
+            <li>La forma escalonada reducida de $A$ es $I_n$.</li>
+            <li>$A$ se puede expresar como un producto de matrices elementales.</li>
+          </ol>
+        `
+      },
+      {
+        num: "1.14",
+        unidad: 1,
+        titulo: "Teorema 1.14",
+        tema: "Soluciones de sistemas",
+        textoPlano: "Teorema 1.14: Todo sistema de ecuaciones lineales tiene cero, una o infinidad de soluciones.",
+        html: "<p>Todo sistema de ecuaciones lineales tiene cero, una o infinidad de soluciones.</p>"
+      },
+      {
+        num: "1.15",
+        unidad: 1,
+        titulo: "Teorema 1.15",
+        tema: "Solución Ax = b",
+        textoPlano: "Teorema 1.15: Si A es invertible de n x n, para cada b de n x 1 el sistema Ax = b tiene solución única x = A^(-1)b.",
+        html: "<p>Si $A$ es una matriz invertible de $n \\times n$, para cada matriz $b$ de $n \\times 1$, el sistema $Ax = b$ tiene solución única $x = A^{-1}b$.</p>"
+      },
+      {
+        num: "1.16",
+        unidad: 1,
+        titulo: "Teorema 1.16",
+        tema: "Inversa por un lado",
+        textoPlano: "Teorema 1.16: Sea A cuadrada: si BA = I entonces B = A^(-1); si AB = I entonces B = A^(-1).",
+        html: `
+          <p>Sea $A$ una matriz cuadrada:</p>
+          <ul>
+            <li>Si $B$ es cuadrada y $BA = I$, entonces $B = A^{-1}$.</li>
+            <li>Si $B$ es cuadrada y $AB = I$, entonces $B = A^{-1}$.</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.17",
+        unidad: 1,
+        titulo: "Teorema 1.17",
+        tema: "Equivalencias ampliadas",
+        textoPlano: "Teorema 1.17: Equivalente al 1.13: 5. Ax = b es consistente para toda b. 6. Ax = b tiene solución única para toda b.",
+        html: `
+          <p><strong>Equivalencias ampliadas.</strong> Para $A$ de $n \\times n$, también equivalen a lo del Teorema 1.13:</p>
+          <ol start="5">
+            <li>$Ax = b$ es consistente para toda matriz $b$ de $n \\times 1$.</li>
+            <li>$Ax = b$ tiene exactamente una solución para toda matriz $b$ de $n \\times 1$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "1.18",
+        unidad: 1,
+        titulo: "Teorema 1.18",
+        tema: "Producto invertible",
+        textoPlano: "Teorema 1.18: Si A y B son cuadradas del mismo tamaño y AB es invertible, entonces A y B son invertibles.",
+        html: "<p>Sean $A$ y $B$ matrices cuadradas del mismo tamaño. Si $AB$ es invertible, entonces $A$ y $B$ también son invertibles.</p>"
+      },
+      {
+        num: "1.19",
+        unidad: 1,
+        titulo: "Teorema 1.19",
+        tema: "Matrices diagonales",
+        textoPlano: "Teorema 1.19: Una matriz diagonal es invertible si y solo si su diagonal no tiene ceros; su inversa invierte cada entrada diagonal y D^k eleva cada entrada a la k.",
+        html: `
+          <p><strong>Matrices diagonales.</strong> Para $D = \\operatorname{diag}(d_1, d_2, \\dots, d_n)$:</p>
+          <ul>
+            <li>Es invertible si y solo si todos los $d_i \\neq 0$, y entonces $D^{-1} = \\operatorname{diag}(1/d_1, 1/d_2, \\dots, 1/d_n)$.</li>
+            <li>$D^k = \\operatorname{diag}(d_1^k, d_2^k, \\dots, d_n^k)$.</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.20",
+        unidad: 1,
+        titulo: "Teorema 1.20",
+        tema: "Matrices triangulares",
+        textoPlano: "Teorema 1.20: Transpuesta invierte triangularidad; producto de triangulares del mismo tipo mantiene el tipo; invertible si y solo si diagonal sin ceros; inversa mantiene el tipo.",
+        html: `
+          <p><strong>Matrices triangulares.</strong></p>
+          <ul>
+            <li>La transpuesta de una triangular inferior es triangular superior (y viceversa).</li>
+            <li>El producto de matrices triangulares inferiores (o superiores) es triangular inferior (o superior).</li>
+            <li>Una triangular es invertible si y solo si toda su diagonal principal es distinta de cero.</li>
+            <li>La inversa de una triangular inferior (o superior) invertible es triangular inferior (o superior).</li>
+          </ul>
+        `
+      },
+      {
+        num: "1.21",
+        unidad: 1,
+        titulo: "Teorema 1.21",
+        tema: "Matrices simétricas",
+        textoPlano: "Teorema 1.21: Si A y B son simétricas del mismo tamaño y k en R, entonces A^T, A + B, A - B y kA son simétricas.",
+        html: `
+          <p>Si $A$ y $B$ son matrices simétricas del mismo tamaño y $k \\in \\mathbb{R}$, entonces:</p>
+          <ul>
+            <li>$A^T$ es simétrica.</li>
+            <li>$A + B$ y $A - B$ son simétricas.</li>
+            <li>$kA$ es simétrica.</li>
+          </ul>
+          <p class="nota">En mis apuntes este aparece como Teorema 2.3.</p>
+        `
+      },
+      {
+        num: "1.22",
+        unidad: 1,
+        titulo: "Teorema 1.22",
+        tema: "Producto simétrico",
+        textoPlano: "Teorema 1.22: El producto de dos matrices simétricas es simétrico si y solo si conmutan (AB = BA).",
+        html: "<p>El producto de dos matrices simétricas es simétrico si y solo si las matrices conmutan ($AB = BA$).</p>"
+      },
+      {
+        num: "1.23",
+        unidad: 1,
+        titulo: "Teorema 1.23",
+        tema: "Inversa simétrica",
+        textoPlano: "Teorema 1.23: Si A es una matriz simétrica invertible, entonces A^(-1) es simétrica.",
+        html: "<p>Si $A$ es una matriz simétrica invertible, entonces $A^{-1}$ es simétrica.</p>"
+      },
+
+      // UNIDAD 2: 2.1 - 2.27
+      {
+        num: "2.1",
+        unidad: 2,
+        titulo: "Teorema 2.1",
+        tema: "Cofactores",
+        textoPlano: "Teorema 2.1: El determinante de A de n x n se obtiene sumando el producto de los elementos de cualquier renglón o columna por sus cofactores.",
+        html: `
+          <p><strong>Desarrollo por cofactores.</strong> Se calcula tomando cualquier renglón o columna y sumando cada entrada por su cofactor:</p>
+          <div class="formula">$$\\det(A) = a_{i1}C_{i1} + a_{i2}C_{i2} + \\dots + a_{in}C_{in} = a_{1j}C_{1j} + a_{2j}C_{2j} + \\dots + a_{nj}C_{nj}$$</div>
+        `
+      },
+      {
+        num: "2.2",
+        unidad: 2,
+        titulo: "Teorema 2.2",
+        tema: "Determinante triangular",
+        textoPlano: "Teorema 2.2: Si A es triangular (superior, inferior o diagonal), det(A) es el producto de su diagonal principal.",
+        html: `
+          <p>Si $A$ es una matriz triangular (superior, inferior o diagonal) de $n \\times n$, entonces:</p>
+          <div class="formula">$$\\det(A) = a_{11}a_{22}\\cdots a_{nn}$$</div>
+        `
+      },
+      {
+        num: "2.3",
+        unidad: 2,
+        titulo: "Teorema 2.3",
+        tema: "Adjunta",
+        textoPlano: "Teorema 2.3: Si A es invertible, A^(-1) = (1 / det(A)) adj(A).",
+        html: `
+          <p><strong>Inversa mediante la adjunta.</strong> Si $A$ es invertible:</p>
+          <div class="formula">$$A^{-1} = \\frac{1}{\\det(A)} \\operatorname{adj}(A)$$</div>
+          <p class="nota">Nota: en mis apuntes también anoté como 2.3 el de matrices simétricas (aquí 1.21).</p>
+        `
+      },
+      {
+        num: "2.4",
+        unidad: 2,
+        titulo: "Teorema 2.4",
+        tema: "Regla de Cramer",
+        textoPlano: "Teorema 2.4: Si Ax = b tiene n ecuaciones y n incógnitas con det(A) != 0, x_j = det(A_j) / det(A).",
+        html: `
+          <p><strong>Regla de Cramer.</strong> Si $Ax = b$ es de $n \\times n$ y $\\det(A) \\neq 0$, tiene solución única:</p>
+          <div class="formula">$$x_1 = \\frac{\\det(A_1)}{\\det(A)}, \\quad x_2 = \\frac{\\det(A_2)}{\\det(A)}, \\quad \\dots, \\quad x_n = \\frac{\\det(A_n)}{\\det(A)}$$</div>
+          <p>donde $A_j$ reemplaza la columna $j$ de $A$ por $b$.</p>
+        `
+      },
+      {
+        num: "2.5",
+        unidad: 2,
+        titulo: "Teorema 2.5",
+        tema: "Fila o columna de ceros",
+        textoPlano: "Teorema 2.5: Si A tiene un renglón de ceros o una columna de ceros, det(A) = 0.",
+        html: "<p>Si una matriz cuadrada tiene un renglón de ceros o una columna de ceros, entonces $\\det(A) = 0$.</p>"
+      },
+      {
+        num: "2.6",
+        unidad: 2,
+        titulo: "Teorema 2.6",
+        tema: "Det de transpuesta",
+        textoPlano: "Teorema 2.6: Para toda matriz cuadrada A, det(A) = det(A^T).",
+        html: "<p>Si $A$ es una matriz cuadrada, entonces $\\det(A) = \\det(A^T)$.</p>"
+      },
+      {
+        num: "2.7",
+        unidad: 2,
+        titulo: "Teorema 2.7",
+        tema: "Operaciones y determinante",
+        textoPlano: "Teorema 2.7: Multiplicar renglón/columna por k multiplica det por k; intercambiar dos cambia signo a -det(A); sumar múltiplo de uno a otro no cambia det(A).",
+        html: `
+          <p><strong>Operaciones elementales.</strong> Sea $A$ de $n \\times n$:</p>
+          <ul>
+            <li>Multiplicar un renglón (o columna) por $k$: $\\det(B) = k\\det(A)$.</li>
+            <li>Intercambiar dos renglones (o columnas): $\\det(B) = -\\det(A)$.</li>
+            <li>Sumar un múltiplo de un renglón (o columna) a otro: $\\det(B) = \\det(A)$.</li>
+          </ul>
+        `
+      },
+      {
+        num: "2.8",
+        unidad: 2,
+        titulo: "Teorema 2.8",
+        tema: "Det elemental",
+        textoPlano: "Teorema 2.8: Para matriz elemental E: escalar k -> det(E) = k; intercambio -> det(E) = -1; suma de múltiplo -> det(E) = 1.",
+        html: `
+          <p><strong>Determinantes de matrices elementales.</strong> Sea $E$ elemental de $n \\times n$:</p>
+          <ul>
+            <li>Multiplicar renglón de $I_n$ por $k$: $\\det(E) = k$.</li>
+            <li>Intercambiar dos renglones de $I_n$: $\\det(E) = -1$.</li>
+            <li>Sumar múltiplo de un renglón a otro: $\\det(E) = 1$.</li>
+          </ul>
+        `
+      },
+      {
+        num: "2.9",
+        unidad: 2,
+        titulo: "Teorema 2.9",
+        tema: "Proporcionales",
+        textoPlano: "Teorema 2.9: Si A tiene dos renglones proporcionales o dos columnas proporcionales, det(A) = 0.",
+        html: "<p>Si $A$ tiene dos renglones proporcionales o dos columnas proporcionales, entonces $\\det(A) = 0$.</p>"
+      },
+      {
+        num: "2.10",
+        unidad: 2,
+        titulo: "Teorema 2.10",
+        tema: "Escalar por det",
+        textoPlano: "Teorema 2.10: Si A es de n x n y k es escalar, det(kA) = k^n det(A).",
+        html: `
+          <p>Si $A$ es de $n \\times n$ y $k$ es escalar:</p>
+          <div class="formula">$$\\det(kA) = k^n \\det(A)$$</div>
+        `
+      },
+      {
+        num: "2.11",
+        unidad: 2,
+        titulo: "Teorema 2.11",
+        tema: "Suma en un renglón",
+        textoPlano: "Teorema 2.11: Si A, B y C difieren solo en un renglón o columna r y el de C es la suma de los de A y B, det(C) = det(A) + det(B).",
+        html: `
+          <p>Si $A, B$ y $C$ difieren solo en un renglón (o columna) $r$ y el de $C$ es la suma de los correspondientes de $A$ y $B$:</p>
+          <div class="formula">$$\\det(C) = \\det(A) + \\det(B)$$</div>
+        `
+      },
+      {
+        num: "2.12",
+        unidad: 2,
+        titulo: "Teorema 2.12",
+        tema: "Lema det(EB)",
+        textoPlano: "Teorema 2.12: Si B es de n x n y E es elemental de n x n, det(EB) = det(E)det(B).",
+        html: `
+          <p>Si $B$ es de $n \\times n$ y $E$ es elemental de $n \\times n$:</p>
+          <div class="formula">$$\\det(EB) = \\det(E)\\det(B)$$</div>
+        `
+      },
+      {
+        num: "2.13",
+        unidad: 2,
+        titulo: "Teorema 2.13",
+        tema: "Invertibilidad y det",
+        textoPlano: "Teorema 2.13: Una matriz cuadrada A es invertible si y solo si det(A) != 0.",
+        html: "<p>Una matriz cuadrada $A$ es invertible si y solo si $\\det(A) \\neq 0$.</p>"
+      },
+      {
+        num: "2.14",
+        unidad: 2,
+        titulo: "Teorema 2.14",
+        tema: "Det de producto",
+        textoPlano: "Teorema 2.14: Si A y B son cuadradas del mismo tamaño, det(AB) = det(A)det(B).",
+        html: `
+          <p>Si $A$ y $B$ son cuadradas del mismo tamaño:</p>
+          <div class="formula">$$\\det(AB) = \\det(A)\\det(B)$$</div>
+        `
+      },
+      {
+        num: "2.15",
+        unidad: 2,
+        titulo: "Teorema 2.15",
+        tema: "Det de inversa",
+        textoPlano: "Teorema 2.15: Si A es invertible, det(A^(-1)) = 1 / det(A).",
+        html: `
+          <p>Si $A$ es invertible:</p>
+          <div class="formula">$$\\det(A^{-1}) = \\frac{1}{\\det(A)}$$</div>
+        `
+      },
+      {
+        num: "2.16",
+        unidad: 2,
+        titulo: "Teorema 2.16",
+        tema: "Homogéneo no trivial",
+        textoPlano: "Teorema 2.16: Si Ax = 0 es de n x n, tiene solución no trivial si y solo si det(A) = 0.",
+        html: "<p>Si $Ax = 0$ es un sistema homogéneo de $n$ ecuaciones y $n$ incógnitas, tiene solución no trivial si y solo si $\\det(A) = 0$.</p>"
+      },
+      {
+        num: "2.17",
+        unidad: 2,
+        titulo: "Teorema 2.17",
+        tema: "Proposiciones equivalentes",
+        textoPlano: "Teorema 2.17: Equivalentes para A de n x n: 1. Invertible. 2. Ax = 0 solo trivial. 3. RREF = I_n. 4. Producto de elementales. 5. Ax = b consistente para toda b. 6. Solución única para toda b. 7. det(A) != 0.",
+        html: `
+          <p><strong>Proposiciones equivalentes.</strong> Para $A$ de $n \\times n$, son equivalentes:</p>
+          <ol>
+            <li>$A$ es invertible.</li>
+            <li>$Ax = 0$ tiene únicamente la solución trivial.</li>
+            <li>La forma escalonada reducida de $A$ es $I_n$.</li>
+            <li>$A$ se puede expresar como producto de matrices elementales.</li>
+            <li>$Ax = b$ es consistente para toda $b$ de $n \\times 1$.</li>
+            <li>$Ax = b$ tiene exactamente una solución para toda $b$ de $n \\times 1$.</li>
+            <li>$\\det(A) \\neq 0$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "2.18",
+        unidad: 2,
+        titulo: "Teorema 2.18",
+        tema: "Intersección de subespacios",
+        textoPlano: "Teorema 2.18: Si W_1, W_2, ..., W_r son subespacios de un espacio vectorial V, entonces la intersección de estos subespacios también es un subespacio de V.",
+        html: `
+          <p>Si $W_1, W_2, \\dots, W_r$ son subespacios de un espacio vectorial $V$, entonces la intersección de estos subespacios:</p>
+          <div class="formula">$$W_1 \\cap W_2 \\cap \\dots \\cap W_r$$</div>
+          <p>también es un subespacio de $V$.</p>
+          <p class="nota">Equivalente a Anton 5.2.2 (p. 235) según la secuencia de clase.</p>
+        `
+      },
+      {
+        num: "2.19",
+        unidad: 2,
+        titulo: "Teorema 2.19",
+        tema: "Espacio generado",
+        textoPlano: "Teorema 2.19: Si v_1, ..., v_r están en un espacio vectorial V: 1) El conjunto W de todas sus combinaciones lineales es un subespacio de V; 2) W es el subespacio más pequeño de V que los contiene.",
+        html: `
+          <p>Si $\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_r$ son vectores en un espacio vectorial $V$:</p>
+          <ol>
+            <li>El conjunto $W$ de todas las combinaciones lineales de $\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_r$ es un subespacio de $V$.</li>
+            <li>$W$ es el subespacio <strong>más pequeño</strong> de $V$ que contiene a $\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_r$, en el sentido de que cualquier otro subespacio de $V$ que contenga a estos vectores debe contener a $W$.</li>
+          </ol>
+          <p class="nota">Equivalente a Anton 5.2.3 (p. 237).</p>
+        `
+      },
+      {
+        num: "2.20",
+        unidad: 2,
+        titulo: "Teorema 2.20",
+        tema: "Igualdad de generados",
+        textoPlano: "Teorema 2.20: Si S y S' son conjuntos de vectores en V, lin(S) = lin(S') si y solo si cada vector de S es combinación lineal de S' y cada vector de S' es combinación lineal de S.",
+        html: `
+          <p>Si $S = \\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_r\\}$ y $S' = \\{\\mathbf{w}_1, \\mathbf{w}_2, \\dots, \\mathbf{w}_k\\}$ son dos conjuntos de vectores en un espacio vectorial $V$, entonces $\\operatorname{lin}(S) = \\operatorname{lin}(S')$ si y solo si cada vector en $S$ es una combinación lineal de los vectores en $S'$, y cada vector en $S'$ es una combinación lineal de los vectores en $S$.</p>
+          <p class="nota">Equivalente a Anton 5.2.4 (p. 239).</p>
+        `
+      },
+      {
+        num: "2.21",
+        unidad: 2,
+        titulo: "Teorema 2.21",
+        tema: "Conjunto con vector cero",
+        textoPlano: "Teorema 2.21: Un conjunto finito de vectores que contiene al vector cero es linealmente dependiente (l.d.).",
+        html: `
+          <p>Un conjunto finito de vectores que contiene al <strong>vector cero ($\\mathbf{0}$)</strong> es <strong>linealmente dependiente (l.d.)</strong>.</p>
+          <p class="nota">Equivalente a Anton 5.3.2a (p. 244); visible en el margen izquierdo de la primera foto.</p>
+        `
+      },
+      {
+        num: "2.22",
+        unidad: 2,
+        titulo: "Teorema 2.22",
+        tema: "Conjunto de dos vectores",
+        textoPlano: "Teorema 2.22: Un conjunto con exactamente dos vectores es linealmente independiente (l.i.) si y solo si ninguno de los vectores es múltiplo escalar del otro (y l.d. si y solo si uno es múltiplo escalar del otro).",
+        html: `
+          <p>Un conjunto con exactamente <strong>dos vectores</strong> es <strong>linealmente independiente (l.i.)</strong> si y solo si ninguno de los vectores es un múltiplo escalar del otro (de forma equivalente, es <strong>l.d.</strong> si y solo si uno es múltiplo escalar del otro).</p>
+          <p class="nota">Equivalente a Anton 5.3.2b (p. 244); visible en el margen izquierdo de la primera foto.</p>
+        `
+      },
+      {
+        num: "2.23",
+        unidad: 2,
+        titulo: "Teorema 2.23",
+        tema: "Subconjuntos l.i. y l.d.",
+        textoPlano: "Teorema 2.23: Todo subconjunto no vacío de un conjunto linealmente independiente es l.i., y todo conjunto que contiene un subconjunto linealmente dependiente es l.d.",
+        html: `
+          <ul>
+            <li>Todo subconjunto no vacío de un conjunto <strong>linealmente independiente</strong> es también <strong>linealmente independiente</strong>.</li>
+            <li>Todo conjunto que contiene un subconjunto <strong>linealmente dependiente</strong> es también <strong>linealmente dependiente</strong>.</li>
+          </ul>
+          <p class="nota">Propiedad estándar de la Sección 5.3 de Anton; si tu profesor no la numeró aparte, la numeración recorre un lugar.</p>
+        `
+      },
+      {
+        num: "2.24",
+        unidad: 2,
+        titulo: "Teorema 2.24",
+        tema: "Combinación lineal y dependencia",
+        textoPlano: "Teorema 2.24: a) Un conjunto S con dos o más vectores es l.d. si y solo si al menos uno es combinación lineal de los demás; b) es l.i. si y solo si ningún vector es combinación lineal de los demás.",
+        html: `
+          <ol type="a">
+            <li>Un conjunto $S$ con dos o más vectores es <strong>linealmente dependiente (l.d.)</strong> si y solo si por lo menos uno de los vectores de $S$ se puede expresar como una combinación lineal de los demás vectores de $S$.</li>
+            <li>Un conjunto $S$ con dos o más vectores es <strong>linealmente independiente (l.i.)</strong> si y solo si ningún vector de $S$ se puede expresar como una combinación lineal de los demás vectores de $S$.</li>
+          </ol>
+          <p class="nota">Equivalente a Anton 5.3.1 (p. 242).</p>
+        `
+      },
+      {
+        num: "2.25",
+        unidad: 2,
+        titulo: "Teorema 2.25",
+        tema: "Más vectores que en R^n",
+        textoPlano: "Teorema 2.25: Sea S = {v_1, v_2, ..., v_r} un conjunto de vectores en R^n. Si r > n, entonces el conjunto S es linealmente dependiente (l.d.).",
+        html: `
+          <p>Sea $S = \\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_r\\}$ un conjunto de vectores en $\\mathbb{R}^n$. Si $r > n$, entonces el conjunto $S$ es <strong>linealmente dependiente (l.d.)</strong>.</p>
+          <p class="nota">Equivalente a Anton 5.3.3 (p. 245).</p>
+        `
+      },
+      {
+        num: "2.26",
+        unidad: 2,
+        titulo: "Teorema 2.26",
+        tema: "Más vectores que una base",
+        textoPlano: "Teorema 2.26: Si S = {v_1, v_2, ..., v_n} es una base para un espacio vectorial V, entonces todo conjunto con más de n vectores en V es linealmente dependiente.",
+        html: `
+          <p>Si $S = \\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_n\\}$ es una base para un espacio vectorial $V$, entonces todo conjunto con más de $n$ vectores en $V$ es <strong>linealmente dependiente</strong>.</p>
+          <p class="nota">Equivalente a Anton 5.4.1 (p. 252); no se veía en las fotos, agregado según la secuencia.</p>
+        `
+      },
+      {
+        num: "2.27",
+        unidad: 2,
+        titulo: "Teorema 2.27",
+        tema: "Unicidad de representación",
+        textoPlano: "Teorema 2.27: Sea V un espacio vectorial de dimensión finita y sea B = {v_1, v_2, ..., v_n} una base de V. Si v está en V, entonces la representación de v bajo la base B es única: v = c_1 v_1 + c_2 v_2 + ... + c_n v_n.",
+        html: `
+          <p>Sea $V$ un espacio vectorial de dimensión finita y sea $B = \\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_n\\}$ una base de $V$. Si $\\mathbf{v} \\in V$, entonces la representación del vector $\\mathbf{v}$ bajo la base $B$ es <strong>única</strong>; es decir, existe un único conjunto de escalares $c_1, c_2, \\dots, c_n$ tales que:</p>
+          <div class="formula">$$\\mathbf{v} = c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\dots + c_n\\mathbf{v}_n$$</div>
+          <p class="nota">Equivalente a Anton 5.4.2 (p. 253).</p>
+        `
+      },
+
+      // UNIDAD 3: 3.1 - 3.51 (Espacios Vectoriales, Producto Interior, Eigenvalores y Diagonalización)
+      {
+        num: "3.1",
+        unidad: 3,
+        titulo: "Teorema 3.1",
+        tema: "Propiedades de vectores",
+        textoPlano: "Teorema 3.1: Sea V un espacio vectorial, u en V y k escalar: 1) 0u = 0; 2) k0 = 0; 3) (-1)u = -u; 4) Si ku = 0, entonces k = 0 o u = 0.",
+        html: `
+          <p>Sea $V$ un espacio vectorial, $u \\in V$ y $k$ un escalar:</p>
+          <ol>
+            <li>$0u = 0$</li>
+            <li>$k0 = 0$</li>
+            <li>$(-1)u = -u$</li>
+            <li>Si $ku = 0$, entonces $k = 0$ o $u = 0$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.2",
+        unidad: 3,
+        titulo: "Teorema 3.2",
+        tema: "Prueba de subespacios",
+        textoPlano: "Teorema 3.2: Un subconjunto no vacío W de V es un subespacio de V si y solo si: 1) u + v en W para u, v en W; 2) ku en W para u en W y k escalar.",
+        html: `
+          <p><strong>Prueba de subespacios.</strong> Un subconjunto no vacío $W$ de un espacio vectorial $V$ es un subespacio de $V$ si y solo si:</p>
+          <ol>
+            <li>Si $u \\in W$ y $v \\in W$, entonces $u + v \\in W$.</li>
+            <li>Si $u \\in W$ y $k$ es cualquier escalar, entonces $ku \\in W$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.3",
+        unidad: 3,
+        titulo: "Teorema 3.3",
+        tema: "Espacio solución",
+        textoPlano: "Teorema 3.3: Si Ax = 0 es un sistema homogéneo de m ecuaciones con n incógnitas, el conjunto de vectores solución es un subespacio de R^n.",
+        html: "<p>Si $Ax = 0$ es un sistema de $m$ ecuaciones con $n$ incógnitas, entonces el conjunto de los vectores solución es un subespacio de $\\mathbb{R}^n$.</p>"
+      },
+      {
+        num: "3.4",
+        unidad: 3,
+        titulo: "Teorema 3.4",
+        tema: "Combinaciones lineales",
+        textoPlano: "Teorema 3.4: Si v_1, ..., v_r están en V: 1) El conjunto W de todas sus combinaciones lineales es subespacio de V; 2) W es el subespacio menor que los contiene.",
+        html: `
+          <p>Si $v_1, v_2, \\dots, v_r$ son vectores en un espacio vectorial $V$:</p>
+          <ol>
+            <li>El conjunto $W$ de todas las combinaciones lineales de $v_1, \\dots, v_r$ es un subespacio de $V$.</li>
+            <li>$W$ es el subespacio menor de $V$ que contiene a $v_1, \\dots, v_r$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.5",
+        unidad: 3,
+        titulo: "Teorema 3.5",
+        tema: "Igualdad de generados",
+        textoPlano: "Teorema 3.5: L(S) = L(S') si y solo si todo vector de S es combinación lineal de S' y todo vector de S' es combinación lineal de S.",
+        html: `
+          <p>Si $S = \\{v_1, \\dots, v_r\\}$ y $S' = \\{w_1, \\dots, w_k\\}$ son subconjuntos de $V$, entonces $\\mathcal{L}(S) = \\mathcal{L}(S')$ si y solo si todo vector de $S$ es combinación lineal de $S'$ y todo vector de $S'$ es combinación lineal de $S$.</p>
+        `
+      },
+      {
+        num: "3.6",
+        unidad: 3,
+        titulo: "Teorema 3.6",
+        tema: "Conjuntos l.i. y l.d.",
+        textoPlano: "Teorema 3.6: Un conjunto S con dos o más vectores es l.d. si y solo si al menos uno es combinación lineal de los demás; es l.i. si y solo si ninguno lo es.",
+        html: `
+          <p>Un conjunto $S$ con dos o más vectores es:</p>
+          <ol>
+            <li><strong>Linealmente dependiente (l.d.)</strong> si y solo si por lo menos uno de los vectores de $S$ se puede expresar como combinación lineal de los demás.</li>
+            <li><strong>Linealmente independiente (l.i.)</strong> si y solo si ningún vector de $S$ es combinación lineal de los demás.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.7",
+        unidad: 3,
+        titulo: "Teorema 3.7",
+        tema: "Criterios de l.i. y l.d.",
+        textoPlano: "Teorema 3.7: 1) Un conjunto finito que contiene al vector cero es l.d. 2) Un conjunto de dos vectores es l.i. si y solo si ninguno es múltiplo escalar del otro.",
+        html: `
+          <ol>
+            <li>Un conjunto finito de vectores que contiene al vector cero es linealmente dependiente.</li>
+            <li>Un conjunto formado por exactamente dos vectores es linealmente independiente si y solo si ninguno es múltiplo escalar del otro.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.8",
+        unidad: 3,
+        titulo: "Teorema 3.8",
+        tema: "Más vectores que dimensión",
+        textoPlano: "Teorema 3.8: Sea S = {v_1, ..., v_r} en R^n. Si r > n, entonces S es linealmente dependiente.",
+        html: "<p>Sea $S = \\{v_1, v_2, \\dots, v_r\\}$ un conjunto de vectores en $\\mathbb{R}^n$. Si $r > n$, entonces $S$ es linealmente dependiente.</p>"
+      },
+      {
+        num: "3.9",
+        unidad: 3,
+        titulo: "Teorema 3.9",
+        tema: "Wronskiano",
+        textoPlano: "Teorema 3.9: Si f_1, ..., f_n tienen n-1 derivadas continuas en (-inf, inf) y su wronskiano no es idénticamente cero, son linealmente independientes.",
+        html: "<p><strong>Criterio del Wronskiano.</strong> Si las funciones $f_1, f_2, \\dots, f_n$ tienen $(n-1)$ derivadas continuas en $(-\\infty, \\infty)$ y su wronskiano no es idénticamente cero en todo el intervalo, entonces son linealmente independientes en $C^{(n-1)}(-\\infty, \\infty)$.</p>"
+      },
+      {
+        num: "3.10",
+        unidad: 3,
+        titulo: "Teorema 3.10",
+        tema: "Unicidad de coordenadas",
+        textoPlano: "Teorema 3.10: Si B = {v_1, ..., v_n} es una base para V, entonces todo v en V se expresa de manera única como v = c_1 v_1 + ... + c_n v_n.",
+        html: `
+          <p><strong>Unicidad de la representación.</strong> Si $\\mathcal{B} = \\{v_1, v_2, \\dots, v_n\\}$ es una base para $V$, entonces todo vector $v \\in V$ se expresa de forma única como:</p>
+          <div class="formula">$$v = c_1 v_1 + c_2 v_2 + \\dots + c_n v_n$$</div>
+        `
+      },
+      {
+        num: "3.11",
+        unidad: 3,
+        titulo: "Teorema 3.11",
+        tema: "Tamaño de conjuntos y base",
+        textoPlano: "Teorema 3.11: Sea V de dimensión finita y {v_1, ..., v_n} una base: 1) Más de n vectores -> l.d. 2) Menos de n vectores -> no genera a V.",
+        html: `
+          <p>Sea $V$ un espacio vectorial con una base de $n$ vectores:</p>
+          <ol>
+            <li>Si un conjunto tiene más de $n$ vectores, entonces es linealmente dependiente.</li>
+            <li>Si un conjunto tiene menos de $n$ vectores, entonces no genera a $V$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.12",
+        unidad: 3,
+        titulo: "Teorema 3.12",
+        tema: "Invariancia de la dimensión",
+        textoPlano: "Teorema 3.12: Todas las bases para un espacio vectorial de dimensión finita tienen el mismo número de vectores.",
+        html: "<p>Todas las bases para un espacio vectorial de dimensión finita tienen el mismo número de vectores.</p>"
+      },
+      {
+        num: "3.13",
+        unidad: 3,
+        titulo: "Teorema 3.13",
+        tema: "Teorema más/menos",
+        textoPlano: "Teorema 3.13: 1) Si S es l.i. y v no está en gen(S), S U {v} es l.i. 2) Si v en S es combinación lineal de los demás, gen(S) = gen(S - {v}).",
+        html: `
+          <p><strong>Teorema más/menos.</strong></p>
+          <ol>
+            <li>Si $S$ es l.i. y $v \\notin \\operatorname{gen}(S)$, entonces $S \\cup \\{v\\}$ sigue siendo l.i.</li>
+            <li>Si $v \\in S$ es combinación lineal de los demás vectores en $S$, entonces $\\operatorname{gen}(S) = \\operatorname{gen}(S - \\{v\\})$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.14",
+        unidad: 3,
+        titulo: "Teorema 3.14",
+        tema: "Criterio práctico de base",
+        textoPlano: "Teorema 3.14: Si dim(V) = n y S tiene exactamente n vectores, S es base si S es l.i. o si S genera a V.",
+        html: "<p>Si $V$ es un espacio vectorial de dimensión finita $n$ y $S$ es un conjunto con exactamente $n$ vectores, entonces $S$ es una base para $V$ si $S$ es linealmente independiente o si $S$ genera a $V$.</p>"
+      },
+      {
+        num: "3.15",
+        unidad: 3,
+        titulo: "Teorema 3.15",
+        tema: "Construcción de base",
+        textoPlano: "Teorema 3.15: 1) Todo conjunto generador se puede reducir a una base. 2) Todo conjunto l.i. se puede extender a una base.",
+        html: `
+          <p>En un espacio vectorial $V$ de dimensión finita:</p>
+          <ol>
+            <li>Si $S$ genera a $V$ pero no es base, se puede reducir a una base quitando vectores adecuados.</li>
+            <li>Si $S$ es linealmente independiente, se puede agrandar hasta constituir una base insertando vectores adecuados.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.16",
+        unidad: 3,
+        titulo: "Teorema 3.16",
+        tema: "Dimensión de subespacios",
+        textoPlano: "Teorema 3.16: Si W es subespacio de V de dimensión finita, dim(W) <= dim(V); además, si dim(W) = dim(V), entonces W = V.",
+        html: "<p>Si $W$ es un subespacio de un espacio vectorial $V$ de dimensión finita, entonces $\\dim(W) \\le \\dim(V)$; además, si $\\dim(W) = \\dim(V)$, entonces $W = V$.</p>"
+      },
+      {
+        num: "3.17",
+        unidad: 3,
+        titulo: "Teorema 3.17",
+        tema: "Matrices de transición",
+        textoPlano: "Teorema 3.17: Si P es la matriz de transición de B_1 a B_2 y Q es de B_2 a B_1, entonces PQ = I_n (son inversas una de la otra).",
+        html: `
+          <p>Sean $\\mathcal{B}_1$ y $\\mathcal{B}_2$ bases de $V$ con $\\dim(V) = n$. Si $P_{\\mathcal{B}_1 \\to \\mathcal{B}_2}$ es la matriz de transición de $\\mathcal{B}_1$ a $\\mathcal{B}_2$ y $Q_{\\mathcal{B}_2 \\to \\mathcal{B}_1}$ de $\\mathcal{B}_2$ a $\\mathcal{B}_1$:</p>
+          <div class="formula">$$P_{\\mathcal{B}_1 \\to \\mathcal{B}_2} Q_{\\mathcal{B}_2 \\to \\mathcal{B}_1} = I_n$$</div>
+        `
+      },
+      {
+        num: "3.18",
+        unidad: 3,
+        titulo: "Teorema 3.18",
+        tema: "Consistencia y espacio columna",
+        textoPlano: "Teorema 3.18: Un sistema lineal Ax = b es consistente si y solo si b pertenece al espacio columna de A.",
+        html: "<p>Un sistema de ecuaciones lineales $Ax = b$ es consistente si y solo si $b$ está en el espacio columna de $A$.</p>"
+      },
+      {
+        num: "3.19",
+        unidad: 3,
+        titulo: "Teorema 3.19",
+        tema: "Solución general de Ax = b",
+        textoPlano: "Teorema 3.19: Si x_0 es solución particular de Ax = b y {v_1, ..., v_k} es base del espacio nulo de A, toda solución es x = x_0 + c_1 v_1 + ... + c_k v_k.",
+        html: `
+          <p>Si $x_0$ es una solución particular de $Ax = b$ y $\\mathcal{B} = \\{v_1, \\dots, v_k\\}$ es base del espacio nulo de $A$, entonces toda solución tiene la forma:</p>
+          <div class="formula">$$x = x_0 + c_1 v_1 + c_2 v_2 + \\dots + c_k v_k$$</div>
+        `
+      },
+      {
+        num: "3.20",
+        unidad: 3,
+        titulo: "Teorema 3.20",
+        tema: "Invariancia del espacio nulo",
+        textoPlano: "Teorema 3.20: Las operaciones elementales en los renglones no cambian el espacio nulo de una matriz.",
+        html: "<p>Las operaciones elementales en los renglones no cambian el espacio nulo de una matriz.</p>"
+      },
+      {
+        num: "3.21",
+        unidad: 3,
+        titulo: "Teorema 3.21",
+        tema: "Invariancia del espacio renglón",
+        textoPlano: "Teorema 3.21: Las operaciones elementales en los renglones no cambian el espacio renglón de una matriz.",
+        html: "<p>Las operaciones elementales en los renglones no cambian el espacio renglón de una matriz.</p>"
+      },
+      {
+        num: "3.22",
+        unidad: 3,
+        titulo: "Teorema 3.22",
+        tema: "Equivalencia de columnas",
+        textoPlano: "Teorema 3.22: Si A y B son equivalentes por renglones, columnas correspondientes comparten independencia lineal y forman base para sus respectivos espacios columna.",
+        html: `
+          <p>Si $A$ y $B$ son matrices equivalentes por renglones:</p>
+          <ol>
+            <li>Un conjunto de columnas de $A$ es l.i. si y solo si las columnas correspondientes de $B$ son l.i.</li>
+            <li>Un conjunto de columnas de $A$ forma base para el espacio columna de $A$ si y solo si las correspondientes forman base para el de $B$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.23",
+        unidad: 3,
+        titulo: "Teorema 3.23",
+        tema: "Bases de espacio renglón y columna",
+        textoPlano: "Teorema 3.23: En una matriz escalonada R, los renglones no nulos forman base del espacio renglón y las columnas con 1 principales forman base del espacio columna.",
+        html: "<p>Si una matriz $R$ está en forma escalonada, los renglones con los $1$ principales (no nulos) forman base para el espacio renglón de $R$, y las columnas con los $1$ principales forman base para el espacio columna de $R$.</p>"
+      },
+      {
+        num: "3.24",
+        unidad: 3,
+        titulo: "Teorema 3.24",
+        tema: "Igualdad de dimensiones",
+        textoPlano: "Teorema 3.24: Si A es cualquier matriz, entonces el espacio renglón y el espacio columna de A tienen la misma dimensión.",
+        html: "<p>Si $A$ es cualquier matriz, entonces el espacio renglón y el espacio columna de $A$ tienen la misma dimensión.</p>"
+      },
+      {
+        num: "3.25",
+        unidad: 3,
+        titulo: "Teorema 3.25",
+        tema: "Rango de transpuesta",
+        textoPlano: "Teorema 3.25: Si A es cualquier matriz, entonces rango(A) = rango(A^T).",
+        html: "<p>Si $A$ es cualquier matriz, entonces $\\operatorname{rango}(A) = \\operatorname{rango}(A^T)$.</p>"
+      },
+      {
+        num: "3.26",
+        unidad: 3,
+        titulo: "Teorema 3.26",
+        tema: "Rango-Nulidad",
+        textoPlano: "Teorema 3.26: Teorema de la dimensión para matrices: si A tiene n columnas, rango(A) + nulidad(A) = n.",
+        html: `
+          <p><strong>Teorema de la dimensión para matrices.</strong> Si $A$ es una matriz con $n$ columnas:</p>
+          <div class="formula">$$\\operatorname{rango}(A) + \\operatorname{nulidad}(A) = n$$</div>
+        `
+      },
+      {
+        num: "3.27",
+        unidad: 3,
+        titulo: "Teorema 3.27",
+        tema: "Variables principales y parámetros",
+        textoPlano: "Teorema 3.27: rango(A) = número de variables principales en Ax = 0; nulidad(A) = número de parámetros en la solución general de Ax = 0.",
+        html: `
+          <p>Si $A$ es una matriz $m \\times n$:</p>
+          <ol>
+            <li>$\\operatorname{rango}(A) =$ número de variables principales en la solución de $Ax = 0$.</li>
+            <li>$\\operatorname{nulidad}(A) =$ número de parámetros en la solución general de $Ax = 0$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.28",
+        unidad: 3,
+        titulo: "Teorema 3.28",
+        tema: "Propiedades del producto interior",
+        textoPlano: "Teorema 3.28: <0, v> = 0; <u, v+w> = <u, v> + <u, w>; <u, av> = a<u, v>; <u-v, w> = <u, w> - <v, w>; <u, v-w> = <u, v> - <u, w>.",
+        html: `
+          <p>Para vectores $u, v, w$ en un espacio real con producto interior y escalar $\\alpha$:</p>
+          <ol>
+            <li>$\\langle 0, v \\rangle = 0$</li>
+            <li>$\\langle u, v + w \\rangle = \\langle u, v \\rangle + \\langle u, w \\rangle$</li>
+            <li>$\\langle u, \\alpha v \\rangle = \\alpha \\langle u, v \\rangle$</li>
+            <li>$\\langle u - v, w \\rangle = \\langle u, w \\rangle - \\langle v, w \\rangle$</li>
+            <li>$\\langle u, v - w \\rangle = \\langle u, v \\rangle - \\langle u, w \\rangle$</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.29",
+        unidad: 3,
+        titulo: "Teorema 3.29",
+        tema: "Desigualdad de Cauchy-Schwarz",
+        textoPlano: "Teorema 3.29: Si u y v son vectores en un espacio vectorial real con producto interior, |<u, v>| <= ||u|| ||v||.",
+        html: `
+          <p><strong>Desigualdad de Cauchy-Schwarz.</strong> Para vectores $u$ y $v$ en un espacio real con producto interior:</p>
+          <div class="formula">$$|\\langle u, v \\rangle| \\le \\|u\\| \\|v\\|$$</div>
+        `
+      },
+      {
+        num: "3.30",
+        unidad: 3,
+        titulo: "Teorema 3.30",
+        tema: "Propiedades de la norma",
+        textoPlano: "Teorema 3.30: 1) ||u|| >= 0; 2) ||u|| = 0 <=> u = 0; 3) ||ku|| = |k|||u||; 4) ||u + v|| <= ||u|| + ||v|| (desigualdad del triángulo).",
+        html: `
+          <p><strong>Propiedades de la norma:</strong></p>
+          <ol>
+            <li>$\\|u\\| \\ge 0$</li>
+            <li>$\\|u\\| = 0$ si y solo si $u = 0$</li>
+            <li>$\\|ku\\| = |k|\\|u\\|$</li>
+            <li>$\\|u + v\\| \\le \\|u\\| + \\|v\\|$ (desigualdad del triángulo)</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.31",
+        unidad: 3,
+        titulo: "Teorema 3.31",
+        tema: "Propiedades de la distancia",
+        textoPlano: "Teorema 3.31: 1) d(u, v) >= 0; 2) d(u, v) = 0 <=> u = v; 3) d(u, v) = d(v, u); 4) d(u, v) <= d(u, w) + d(w, v).",
+        html: `
+          <p><strong>Propiedades de la distancia:</strong></p>
+          <ol>
+            <li>$d(u, v) \\ge 0$</li>
+            <li>$d(u, v) = 0$ si y solo si $u = v$</li>
+            <li>$d(u, v) = d(v, u)$</li>
+            <li>$d(u, v) \\le d(u, w) + d(w, v)$ (desigualdad del triángulo)</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.32",
+        unidad: 3,
+        titulo: "Teorema 3.32",
+        tema: "Complementos ortogonales",
+        textoPlano: "Teorema 3.32: Si W es subespacio de V de dimensión finita: 1) W^perp es subespacio de V; 2) W inter W^perp = {0}; 3) (W^perp)^perp = W.",
+        html: `
+          <p>Si $W$ es un subespacio de un espacio $V$ con producto interior de dimensión finita:</p>
+          <ol>
+            <li>$W^{\\perp}$ es un subespacio de $V$.</li>
+            <li>El único vector común a $W$ y $W^{\\perp}$ es el vector $0$.</li>
+            <li>$(W^{\\perp})^{\\perp} = W$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.33",
+        unidad: 3,
+        titulo: "Teorema 3.33",
+        tema: "Ortogonalidad de espacios fundamentales",
+        textoPlano: "Teorema 3.33: 1) Espacio nulo de A y espacio renglón de A son complementos ortogonales en R^n; 2) Espacio nulo de A^T y espacio columna de A son complementos ortogonales en R^m.",
+        html: `
+          <p>Si $A$ es una matriz $m \\times n$ con el producto interior euclidiano:</p>
+          <ol>
+            <li>El espacio nulo de $A$ y el espacio renglón de $A$ son complementos ortogonales en $\\mathbb{R}^n$.</li>
+            <li>El espacio nulo de $A^T$ y el espacio columna de $A$ son complementos ortogonales en $\\mathbb{R}^m$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.34",
+        unidad: 3,
+        titulo: "Teorema 3.34",
+        tema: "18 Equivalencias de invertibilidad",
+        textoPlano: "Teorema 3.34: Las 18 proposiciones equivalentes para A de n x n: invertible, Ax=0 trivial, RREF=I_n, producto elementales, Ax=b consistente, solución única, det(A)!=0, rango=n, nulidad=0, columnas/renglones l.i., generan y son base de R^n.",
+        html: `
+          <p><strong>Proposiciones equivalentes (ampliado).</strong> Para $A$ de $n \\times n$ y $T_A(x) = Ax$, son equivalentes:</p>
+          <ol>
+            <li>$A$ es invertible.</li>
+            <li>$Ax = 0$ solo tiene la solución trivial.</li>
+            <li>La forma escalonada reducida de $A$ es $I_n$.</li>
+            <li>$A$ es producto de matrices elementales.</li>
+            <li>$Ax = b$ es consistente para toda $b$ de $n \\times 1$.</li>
+            <li>$Ax = b$ tiene solución única para toda $b$ de $n \\times 1$.</li>
+            <li>$\\det(A) \\neq 0$.</li>
+            <li>El recorrido de $T_A$ es $\\mathbb{R}^n$ y $T_A$ es uno a uno.</li>
+            <li>Los vectores columna (y renglón) de $A$ son l.i., generan a $\\mathbb{R}^n$ y forman una base de $\\mathbb{R}^n$.</li>
+            <li>$\\operatorname{rango}(A) = n$ y $\\operatorname{nulidad}(A) = 0$.</li>
+            <li>El complemento ortogonal del espacio nulo de $A$ es $\\mathbb{R}^n$, y el del espacio renglón es $\\{0\\}$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.35",
+        unidad: 3,
+        titulo: "Teorema 3.35",
+        tema: "Coordenadas en base ortonormal",
+        textoPlano: "Teorema 3.35: Si S = {v_1, ..., v_n} es base ortonormal para V y u en V, u = <u, v_1>v_1 + ... + <u, v_n>v_n.",
+        html: `
+          <p>Si $S = \\{v_1, v_2, \\dots, v_n\\}$ es una base ortonormal para $V$ y $u \\in V$:</p>
+          <div class="formula">$$u = \\langle u, v_1 \\rangle v_1 + \\langle u, v_2 \\rangle v_2 + \\dots + \\langle u, v_n \\rangle v_n$$</div>
+        `
+      },
+      {
+        num: "3.36",
+        unidad: 3,
+        titulo: "Teorema 3.36",
+        tema: "Fórmulas con coordenadas ortonormales",
+        textoPlano: "Teorema 3.36: En una base ortonormal S, la norma, distancia y producto interior se calculan como en R^n usando las coordenadas (u)_S y (v)_S.",
+        html: `
+          <p>Si $S$ es una base ortonormal para $V$ y $(u)_S = (u_1, \\dots, u_n)$, $(v)_S = (v_1, \\dots, v_n)$:</p>
+          <ul>
+            <li>$\\|u\\| = \\sqrt{u_1^2 + u_2^2 + \\dots + u_n^2}$</li>
+            <li>$d(u, v) = \\sqrt{(u_1 - v_1)^2 + (u_2 - v_2)^2 + \\dots + (u_n - v_n)^2}$</li>
+            <li>$\\langle u, v \\rangle = u_1 v_1 + u_2 v_2 + \\dots + u_n v_n$</li>
+          </ul>
+        `
+      },
+      {
+        num: "3.37",
+        unidad: 3,
+        titulo: "Teorema 3.37",
+        tema: "Ortogonalidad implica l.i.",
+        textoPlano: "Teorema 3.37: Si S = {v_1, ..., v_n} es un conjunto ortogonal de vectores distintos de cero en un espacio con producto interior, entonces S es l.i.",
+        html: "<p>Si $S = \\{v_1, v_2, \\dots, v_n\\}$ es un conjunto ortogonal de vectores diferentes de cero en un espacio con producto interior, entonces $S$ es linealmente independiente.</p>"
+      },
+      {
+        num: "3.38",
+        unidad: 3,
+        titulo: "Teorema 3.38",
+        tema: "Teorema de proyección",
+        textoPlano: "Teorema 3.38: Si W es subespacio de dimensión finita de V, todo u en V se expresa de manera única como u = w_1 + w_2 con w_1 en W y w_2 en W^perp.",
+        html: `
+          <p><strong>Teorema de proyección.</strong> Si $W$ es un subespacio de dimensión finita en $V$, todo vector $u \\in V$ se expresa de forma única como $u = w_1 + w_2$, donde $w_1 = \\operatorname{proy}_W u \\in W$ y $w_2 = \\operatorname{proy}_{W^{\\perp}} u \\in W^{\\perp}$.</p>
+        `
+      },
+      {
+        num: "3.39",
+        unidad: 3,
+        titulo: "Teorema 3.39",
+        tema: "Fórmulas de proyección ortogonal",
+        textoPlano: "Teorema 3.39: Si {v_1, ..., v_r} es base ortonormal de W, proy_W u = suma <u, v_i>v_i; si es base ortogonal, proy_W u = suma (<u, v_i>/||v_i||^2)v_i.",
+        html: `
+          <p>Sea $W$ un subespacio de dimensión finita de $V$:</p>
+          <ul>
+            <li>Si $\\{v_1, \\dots, v_r\\}$ es base <strong>ortonormal</strong> para $W$:
+              <div class="formula">$$\\operatorname{proy}_W u = \\langle u, v_1 \\rangle v_1 + \\dots + \\langle u, v_r \\rangle v_r$$</div>
+            </li>
+            <li>Si $\\{v_1, \\dots, v_r\\}$ es base <strong>ortogonal</strong> para $W$:
+              <div class="formula">$$\\operatorname{proy}_W u = \\frac{\\langle u, v_1 \\rangle}{\\|v_1\\|^2} v_1 + \\dots + \\frac{\\langle u, v_r \\rangle}{\\|v_r\\|^2} v_r$$</div>
+            </li>
+          </ul>
+        `
+      },
+      {
+        num: "3.40",
+        unidad: 3,
+        titulo: "Teorema 3.40",
+        tema: "Proceso de Gram-Schmidt",
+        textoPlano: "Teorema 3.40: Todo espacio distinto de cero de dimensión finita con producto interior tiene una base ortonormal, obtenida mediante el proceso de Gram-Schmidt.",
+        html: `
+          <p><strong>Proceso de ortogonalización de Gram-Schmidt.</strong> Todo espacio diferente de cero de dimensión finita con producto interior tiene una base ortonormal. Dada una base $\\{v_1, \\dots, v_n\\}$:</p>
+          <div class="formula">$$w_1 = v_1, \\qquad w_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, w_j \\rangle}{\\|w_j\\|^2} w_j \\quad (k = 2, \\dots, n)$$</div>
+          <p>y normalizando $u_i = \\frac{w_i}{\\|w_i\\|}$ se obtiene la base ortonormal $\\{u_1, \\dots, u_n\\}$.</p>
+        `
+      },
+      {
+        num: "3.41",
+        unidad: 3,
+        titulo: "Teorema 3.41",
+        tema: "Descomposición QR",
+        textoPlano: "Teorema 3.41: Si A es m x n con columnas linealmente independientes, entonces A = QR donde Q es m x n con columnas ortonormales y R es n x n triangular superior invertible.",
+        html: `
+          <p><strong>Descomposición QR.</strong> Si $A$ es una matriz $m \\times n$ con vectores columna linealmente independientes, entonces se factoriza como:</p>
+          <div class="formula">$$A = QR$$</div>
+          <p>donde $Q$ es $m \\times n$ con columnas ortonormales y $R$ es $n \\times n$ triangular superior invertible.</p>
+        `
+      },
+      {
+        num: "3.42",
+        unidad: 3,
+        titulo: "Teorema 3.42",
+        tema: "Mejor aproximación",
+        textoPlano: "Teorema 3.42: proy_W u es la mejor aproximación a u desde W: ||u - proy_W u|| < ||u - w|| para todo w en W distinto de proy_W u.",
+        html: `
+          <p><strong>Teorema de la mejor aproximación.</strong> Si $W$ es un subespacio de dimensión finita de $V$ y $u \\in V$, entonces $\\operatorname{proy}_W u$ es la mejor aproximación a $u$ desde $W$:</p>
+          <div class="formula">$$\\|u - \\operatorname{proy}_W u\\| < \\|u - w\\| \\quad \\forall w \\in W,\\; w \\neq \\operatorname{proy}_W u$$</div>
+        `
+      },
+      {
+        num: "3.43",
+        unidad: 3,
+        titulo: "Teorema 3.43",
+        tema: "Mínimos cuadrados y sistema normal",
+        textoPlano: "Teorema 3.43: El sistema normal A^T A x = A^T b siempre es consistente y sus soluciones son las de mínimos cuadrados de Ax = b. Si las columnas de A son l.i., x = (A^T A)^(-1) A^T b.",
+        html: `
+          <p><strong>Mínimos cuadrados y sistema normal:</strong></p>
+          <ol>
+            <li>Para todo sistema $Ax = b$, el sistema normal $A^T A x = A^T b$ es consistente y sus soluciones son exactamente las soluciones de mínimos cuadrados de $Ax = b$.</li>
+            <li>Si $A$ tiene columnas linealmente independientes, entonces $A^T A$ es invertible y la solución única de mínimos cuadrados es $x = (A^T A)^{-1} A^T b$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.44",
+        unidad: 3,
+        titulo: "Teorema 3.44",
+        tema: "Matrices ortogonales",
+        textoPlano: "Teorema 3.44: A de n x n es ortogonal (A^(-1) = A^T) si y solo si sus renglones o columnas forman conjunto ortonormal en R^n. Preserva normas, det(A) = +-1 y la matriz de transición entre bases ortonormales es ortogonal.",
+        html: `
+          <p><strong>Matrices ortogonales ($A^{-1} = A^T$):</strong></p>
+          <ol>
+            <li>$A$ es ortogonal $\\iff$ sus renglones forman un conjunto ortonormal $\\iff$ sus columnas forman un conjunto ortonormal en $\\mathbb{R}^n$.</li>
+            <li>La inversa y el producto de matrices ortogonales son ortogonales, y $\\det(A) = \\pm 1$.</li>
+            <li>$A$ es ortogonal si y solo si $\\|Ax\\| = \\|x\\|$ para todo $x \\in \\mathbb{R}^n$.</li>
+            <li>La matriz de transición entre dos bases ortonormales es ortogonal.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.45",
+        unidad: 3,
+        titulo: "Teorema 3.45",
+        tema: "Eigenvalores y ecuación característica",
+        textoPlano: "Teorema 3.45: Para A de n x n son equivalentes: lambda es eigenvalor de A; (lambda I - A)x = 0 tiene soluciones no triviales; Ax = lambda x con x != 0; det(lambda I - A) = 0.",
+        html: `
+          <p><strong>Equivalencias de eigenvalores.</strong> Si $A$ es de $n \\times n$, son equivalentes:</p>
+          <ol>
+            <li>$\\lambda$ es un eigenvalor de $A$.</li>
+            <li>El sistema $(\\lambda I - A)x = 0$ tiene soluciones no triviales.</li>
+            <li>Existe $x \\neq 0$ en $\\mathbb{R}^n$ tal que $Ax = \\lambda x$.</li>
+            <li>$\\lambda$ es solución de la ecuación característica $\\det(\\lambda I - A) = 0$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.46",
+        unidad: 3,
+        titulo: "Teorema 3.46",
+        tema: "Eigenvalores de triangulares y potencias",
+        textoPlano: "Teorema 3.46: 1) Los eigenvalores de una matriz triangular son los elementos de su diagonal; 2) lambda^k es eigenvalor de A^k; 3) A es invertible si y solo si 0 no es eigenvalor de A.",
+        html: `
+          <ol>
+            <li>Si $A$ es triangular (superior, inferior o diagonal), sus eigenvalores son los elementos de su diagonal principal.</li>
+            <li>Si $\\lambda$ es eigenvalor de $A$ con eigenvector $x$, entonces $\\lambda^k$ es eigenvalor de $A^k$ con eigenvector $x$.</li>
+            <li>$A$ es invertible si y solo si $\\lambda = 0$ no es eigenvalor de $A$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.47",
+        unidad: 3,
+        titulo: "Teorema 3.47",
+        tema: "Criterio de diagonalización",
+        textoPlano: "Teorema 3.47: Una matriz A de n x n es diagonalizable (existe P invertible tal que P^(-1)AP = D) si y solo si A tiene n eigenvectores linealmente independientes.",
+        html: "<p><strong>Criterio de diagonalización.</strong> Una matriz $A$ de $n \\times n$ es diagonalizable (existe $P$ invertible tal que $P^{-1}AP = D$ diagonal) si y solo si $A$ tiene $n$ eigenvectores linealmente independientes.</p>"
+      },
+      {
+        num: "3.48",
+        unidad: 3,
+        titulo: "Teorema 3.48",
+        tema: "Eigenvectores con eigenvalores distintos",
+        textoPlano: "Teorema 3.48: 1) Eigenvectores correspondientes a eigenvalores distintos son linealmente independientes; 2) Si A de n x n tiene n eigenvalores distintos, entonces A es diagonalizable.",
+        html: `
+          <ol>
+            <li>Si $v_1, \\dots, v_k$ son eigenvectores correspondientes a eigenvalores distintos $\\lambda_1, \\dots, \\lambda_k$, entonces $\\{v_1, \\dots, v_k\\}$ es linealmente independiente.</li>
+            <li>Si una matriz $A$ de $n \\times n$ tiene $n$ eigenvalores distintos, entonces $A$ es diagonalizable.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.49",
+        unidad: 3,
+        titulo: "Teorema 3.49",
+        tema: "Multiplicidad geométrica y algebraica",
+        textoPlano: "Teorema 3.49: 1) La multiplicidad geométrica es menor o igual que la algebraica; 2) A es diagonalizable si y solo si para cada eigenvalor ambas multiplicidades son iguales.",
+        html: `
+          <ol>
+            <li>Para cada eigenvalor $\\lambda$, la multiplicidad geométrica ($\\dim(\\text{eigenespacio})$) es menor o igual que su multiplicidad algebraica.</li>
+            <li>$A$ es diagonalizable si y solo si para cada eigenvalor la multiplicidad geométrica es igual a la multiplicidad algebraica.</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.50",
+        unidad: 3,
+        titulo: "Teorema 3.50",
+        tema: "Diagonalización ortogonal",
+        textoPlano: "Teorema 3.50: Para A de n x n son equivalentes: A es ortogonalmente diagonalizable (P^T A P = D con P ortogonal); A tiene n eigenvectores ortonormales; A es simétrica (A = A^T).",
+        html: `
+          <p><strong>Diagonalización ortogonal.</strong> Para una matriz $A$ de $n \\times n$, son equivalentes:</p>
+          <ol>
+            <li>$A$ es ortogonalmente diagonalizable (existe $P$ ortogonal tal que $P^T A P = D$).</li>
+            <li>$A$ tiene un conjunto ortonormal de $n$ eigenvectores.</li>
+            <li>$A$ es simétrica ($A = A^T$).</li>
+          </ol>
+        `
+      },
+      {
+        num: "3.51",
+        unidad: 3,
+        titulo: "Teorema 3.51",
+        tema: "Matrices simétricas reales",
+        textoPlano: "Teorema 3.51: Si A es una matriz simétrica real: 1) Todos sus eigenvalores son reales; 2) Los eigenvectores correspondientes a eigenvalores distintos son ortogonales.",
+        html: `
+          <p>Si $A$ es una matriz simétrica con entradas reales:</p>
+          <ol>
+            <li>Todos los eigenvalores de $A$ son números reales.</li>
+            <li>Los eigenvectores correspondientes a eigenvalores distintos son ortogonales.</li>
+          </ol>
+        `
+      },
+
+      // UNIDAD 4: 4.1 - 4.7 (Transformaciones Lineales y Formas Bilineales)
+      {
+        num: "4.1",
+        unidad: 4,
+        titulo: "Teorema 4.1",
+        tema: "Vector cero en transformaciones",
+        textoPlano: "Teorema 4.1: Sea T : V -> W una transformación lineal. Entonces T(0) = 0.",
+        html: "<p>Sea $T : V \\to W$ una transformación lineal. Entonces $T(0) = 0$.</p>"
+      },
+      {
+        num: "4.2",
+        unidad: 4,
+        titulo: "Teorema 4.2",
+        tema: "Núcleo e imagen",
+        textoPlano: "Teorema 4.2: Sea T : V -> W lineal: 1) Im(T) es subespacio de W; 2) Ker(T) es subespacio de V.",
+        html: `
+          <p>Sea $T : V \\to W$ una transformación lineal:</p>
+          <ol>
+            <li>$\\operatorname{Im}(T)$ es un subespacio de $W$.</li>
+            <li>$\\operatorname{Ker}(T)$ es un subespacio de $V$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "4.3",
+        unidad: 4,
+        titulo: "Teorema 4.3",
+        tema: "Teorema de la dimensión",
+        textoPlano: "Teorema 4.3: Sea T : V -> W lineal con dim(V) = n. Entonces rango(T) + nulidad(T) = n.",
+        html: `
+          <p><strong>Teorema de la dimensión para transformaciones.</strong> Si $T : V \\to W$ es lineal con $\\dim(V) = n$:</p>
+          <div class="formula">$$\\operatorname{rango}(T) + \\operatorname{nulidad}(T) = n$$</div>
+        `
+      },
+      {
+        num: "4.4",
+        unidad: 4,
+        titulo: "Teorema 4.4",
+        tema: "Propiedades básicas y base",
+        textoPlano: "Teorema 4.4: T(-v) = -T(v), T(v - w) = T(v) - T(w), la imagen queda determinada por una base y la composición de transformaciones lineales es lineal.",
+        html: `
+          <ol>
+            <li>Si $T : V \\to W$ es lineal, entonces $T(-v) = -T(v)$ y $T(v - w) = T(v) - T(w)$.</li>
+            <li>Si $\\mathcal{B} = \\{v_1, \\dots, v_n\\}$ es base de $V$, entonces $T(c_1 v_1 + \\dots + c_n v_n) = c_1 T(v_1) + \\dots + c_n T(v_n)$.</li>
+            <li>La composición $T_2 \\circ T_1$ de transformaciones lineales es una transformación lineal.</li>
+          </ol>
+        `
+      },
+      {
+        num: "4.5",
+        unidad: 4,
+        titulo: "Teorema 4.5",
+        tema: "Transformaciones uno a uno e inversas",
+        textoPlano: "Teorema 4.5: T es uno a uno <=> Ker(T) = {0} <=> nulidad(T) = 0. Si dim(V) = dim(W) = n, equivale a que T sea sobre y transforme bases en bases.",
+        html: `
+          <ol>
+            <li>$T : V \\to W$ es uno a uno $\\iff \\operatorname{Ker}(T) = \\{0\\} \\iff \\operatorname{nulidad}(T) = 0$.</li>
+            <li>Si $\\dim(V) = \\dim(W) = n$, son equivalentes: $T$ es uno a uno, $\\operatorname{Ker}(T) = \\{0\\}$, $\\operatorname{Im}(T) = W$ ($T$ es sobre) y $T$ transforma cada base de $V$ en una base de $W$.</li>
+            <li>Si $T_1$ y $T_2$ son uno a uno, $(T_2 \\circ T_1)^{-1} = T_1^{-1} \\circ T_2^{-1}$.</li>
+          </ol>
+        `
+      },
+      {
+        num: "4.6",
+        unidad: 4,
+        titulo: "Teorema 4.6",
+        tema: "Matriz asociada y cambio de base",
+        textoPlano: "Teorema 4.6: [T(x)]_B' = [T]_{B',B}[x]_B; composición equivale a producto de matrices; cambio de base [T]_B' = P^(-1)[T]_B P y matrices semejantes tienen mismos eigenvalores, rango y determinante.",
+        html: `
+          <ol>
+            <li>Existe una única matriz $[T]_{\\mathcal{B}', \\mathcal{B}}$ tal que $[T(x)]_{\\mathcal{B}'} = [T]_{\\mathcal{B}', \\mathcal{B}}[x]_{\\mathcal{B}}$.</li>
+            <li>$[T_2 \\circ T_1]_{\\mathcal{B}'', \\mathcal{B}} = [T_2]_{\\mathcal{B}'', \\mathcal{B}'} [T_1]_{\\mathcal{B}', \\mathcal{B}}$ y $[T^{-1}]_{\\mathcal{B}} = ([T]_{\\mathcal{B}})^{-1}$.</li>
+            <li>Para un operador $T : V \\to V$, $[T]_{\\mathcal{B}'} = P^{-1}[T]_{\\mathcal{B}}P$ (matrices semejantes comparten determinante, traza, rango, nulidad, polinomio característico y eigenvalores).</li>
+          </ol>
+        `
+      },
+      {
+        num: "4.7",
+        unidad: 4,
+        titulo: "Teorema 4.7",
+        tema: "Teorema de los ejes principales",
+        textoPlano: "Teorema 4.7: Para una cónica ax^2 + bxy + cy^2 + dx + ey + f = 0, la rotación X = PX' elimina el término xy si P es ortogonal con |P| = 1 que diagonaliza a A.",
+        html: `
+          <p><strong>Teorema de los ejes principales.</strong> Para la cónica $ax^2 + bxy + cy^2 + dx + ey + f = 0$, la rotación $X = PX'$ elimina el término $xy$ si $P$ es ortogonal ($|P| = 1$) y diagonaliza a $A = \\begin{pmatrix} a & b/2 \\\\ b/2 & c \\end{pmatrix}$:</p>
+          <div class="formula">$$P^T A P = \\begin{pmatrix} \\lambda_1 & 0 \\\\ 0 & \\lambda_2 \\end{pmatrix} \\implies \\lambda_1 (x')^2 + \\lambda_2 (y')^2 + \\begin{pmatrix} d & e \\end{pmatrix} P X' + f = 0$$</div>
+        `
+      }
+    ];
+
+    const inputBuscador = document.getElementById("buscador");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    const botonesFiltro = document.querySelectorAll(".btn-filtro");
+    const listaTeoremas = document.getElementById("listaTeoremas");
+    const contador = document.getElementById("contador");
+
+    let unidadActiva = "todas";
+
+    // Quita acentos para que busque "simetrica" o "simétrica" igual
+    function quitarAcentos(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderizarFormulas() {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(listaTeoremas, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function mostrarTeoremas() {
+      const consulta = quitarAcentos(inputBuscador.value.trim());
+      const palabras = consulta ? consulta.split(/\s+/) : [];
+
+      const filtrados = teoremas.filter((t) => {
+        const coincideUnidad = unidadActiva === "todas" || String(t.unidad) === unidadActiva;
+        if (!coincideUnidad) return false;
+        if (palabras.length === 0) return true;
+
+        const contenido = quitarAcentos(`${t.num} ${t.titulo} ${t.tema} ${t.textoPlano}`);
+        return palabras.every((p) => contenido.includes(p));
+      });
+
+      contador.textContent = `Mostrando ${filtrados.length} de ${teoremas.length} teoremas`;
+      listaTeoremas.innerHTML = "";
+
+      if (filtrados.length === 0) {
+        listaTeoremas.innerHTML = `<div class="sin-resultados">No encontré teoremas con esa búsqueda.</div>`;
+        return;
+      }
+
+      const titulosUnidades = {
+        1: "Unidad 1: Sistemas de ecuaciones lineales y matrices (1.1 – 1.23)",
+        2: "Unidad 2: Determinantes y espacios vectoriales (2.1 – 2.27)",
+        3: "Unidad 3: Espacios vectoriales, producto interior y diagonalización (3.1 – 3.51)",
+        4: "Unidad 4: Transformaciones lineales y formas bilineales (4.1 – 4.7)"
+      };
+
+      const unidades = unidadActiva === "todas" ? [1, 2, 3, 4] : [Number(unidadActiva)];
+
+      unidades.forEach((numUnidad) => {
+        const items = filtrados.filter((item) => item.unidad === numUnidad);
+        if (items.length === 0) return;
+
+        const seccion = document.createElement("section");
+        seccion.className = "unidad";
+
+        const encabezadoUnidad = document.createElement("h2");
+        encabezadoUnidad.className = "titulo-unidad";
+        encabezadoUnidad.textContent = titulosUnidades[numUnidad];
+        seccion.appendChild(encabezadoUnidad);
+
+        items.forEach((item) => {
+          const tarjeta = document.createElement("article");
+          tarjeta.className = "tarjeta";
+          tarjeta.innerHTML = `
+            <div class="tarjeta-header">
+              <div class="teorema-nombre">${item.titulo}<span class="etiqueta">${item.tema}</span></div>
+              <button type="button" class="btn-copiar">Copiar</button>
+            </div>
+            <div class="cuerpo-teorema">${item.html}</div>
+          `;
+
+          const btnCopiar = tarjeta.querySelector(".btn-copiar");
+          btnCopiar.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(item.textoPlano);
+              btnCopiar.textContent = "Copiado";
+              setTimeout(() => {
+                btnCopiar.textContent = "Copiar";
+              }, 1200);
+            } catch {
+              btnCopiar.textContent = "No se pudo";
+            }
+          });
+
+          seccion.appendChild(tarjeta);
+        });
+
+        listaTeoremas.appendChild(seccion);
+      });
+
+      renderizarFormulas();
+    }
+
+    inputBuscador.addEventListener("input", mostrarTeoremas);
+
+    btnLimpiar.addEventListener("click", () => {
+      inputBuscador.value = "";
+      mostrarTeoremas();
+      inputBuscador.focus();
+    });
+
+    botonesFiltro.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        botonesFiltro.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        unidadActiva = btn.dataset.unidad;
+        mostrarTeoremas();
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", mostrarTeoremas);
+  </script>
+</body>
+</html>
